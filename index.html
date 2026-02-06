@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+<style>
+body {
+margin: 0;
+height: 100vh;
+background: linear-gradient(to bottom, #ffd6e8, #ffeef5);
+font-family: 'Arial', sans-serif;
+text-align: center;
+overflow: hidden;
+}
+
+h1 {
+margin-top: 50px;
+color: #ff4d88;
+font-size: 38px;
+}
+
+p {
+font-size: 20px;
+color: #444;
+}
+
+button {
+padding: 15px 30px;
+font-size: 18px;
+border-radius: 30px;
+border: none;
+cursor: pointer;
+margin: 15px;
+}
+
+#yesBtn {
+background-color: #ff4d88;
+color: white;
+}
+
+#noBtn {
+background-color: #ccc;
+position: absolute;
+}
+
+#message {
+display: none;
+font-size: 26px;
+color: #ff1a66;
+margin-top: 30px;
+}
+
+.photos {
+margin-top: 20px;
+}
+
+.photo {
+width: 180px; /* smaller size */
+margin: 10px;
+border-radius: 20px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.heart {
+position: absolute;
+color: #ff4d88;
+font-size: 20px;
+animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+0% { transform: translateY(-10vh); opacity: 1; }
+100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💌</h1>
+<p>You make my world better just by being in it 🥹</p>
+
+<!-- Photos go here -->
+<div class="photos">
+<img src="us1.jpg" class="photo">
+<img src="us2.jpg" class="photo">
+<img src="us3.jpg" class="photo">
+</div>
+
+<button id="yesBtn" onclick="yesClicked()">YES 💕</button>
+<button id="noBtn" onmouseover="moveNo()">NO 😢</button>
+
+<div id="message">YAYYY 💖💖 I can’t wait 🥰</div>
+
+<script>
+function yesClicked() {
+document.getElementById("message").style.display = "block";
+}
+
+function moveNo() {
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 100);
+document.getElementById("noBtn").style.left = x + "px";
+document.getElementById("noBtn").style.top = y + "px";
+}
+
+function createHeart() {
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "💖";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+document.body.appendChild(heart);
+
+setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
